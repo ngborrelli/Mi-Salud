@@ -56,6 +56,7 @@
 - [Datos de ejemplo](#datos-de-ejemplo)
 - [Limitaciones conocidas](#limitaciones-conocidas)
 - [Solución de problemas](#solución-de-problemas)
+- [Créditos y licencia](#créditos-y-licencia)
 
 ---
 
@@ -545,4 +546,16 @@ Recuerda que solo se importarán los registros de los últimos 12 meses respecto
 | “Formato de archivo inválido” al importar | El JSON debe contener las claves `glucosa` y `presion` (aunque sean listas vacías). |
 | No se instala en iPhone | Safari no muestra el aviso de instalación: usa **Compartir → Añadir a pantalla de inicio**. |
 | El gráfico está vacío | Selecciona un mes con datos y el tipo correcto. El gráfico de glucosa solo muestra los tres contextos del formulario. |
+
+---
+
+## Créditos y licencia
+
+Librerías de terceros incluidas en `lib/`, con sus respectivas licencias MIT:
+
+- [Chart.js](https://www.chartjs.org/) 4.4.7 — © Chart.js Contributors.
+- [jsPDF](https://github.com/parallax/jsPDF) 2.5.2 — © James Hall y colaboradores.
+- [jsPDF-AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable) 3.8.3 — © Simon Bengtsson.
+
+El código de la aplicación, los estilos y los iconos SVG son parte de este proyecto. **No se incluye un archivo de licencia**; si deseas reutilizar o publicar el proyecto, añade la licencia que corresponda (por ejemplo, MIT).
 
