@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mi Salud - Glucosa y Presión</title>
+  <meta name="description" content="Aplicación para registrar glucosa en sangre y presión arterial">
+  <meta name="theme-color" content="#1A237E">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="saltar-nav">Saltar al contenido principal</a>
+
+  <header id="cabecera" class="cabecera">
+    <button id="btn-atras" class="btn-atras" aria-label="Volver" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+    </button>
+    <span class="cabecera-marca" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2s6.2 6.3 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.5 12 3.2 12 3.2Z"/><path d="M8.8 13.4h2l1-2 2 4 1-2h2"/></svg>
+    </span>
+    <h1><span id="titulo-cabecera">Mi Salud</span></h1>
+  </header>
+
+  <main id="contenido-principal">
+
+    <section id="vista-usuarios" class="vista activa" role="region" aria-label="Selección de usuario">
+      <div class="hero-usuarios">
+        <span class="hero-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2s6.2 6.3 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.5 12 3.2 12 3.2Z"/><path d="M8.8 13.4h2l1-2 2 4 1-2h2"/></svg>
+        </span>
+        <h2 class="vista-titulo">¿Quién eres?</h2>
+        <p class="hero-sub">Selecciona tu perfil para ver tus datos</p>
+      </div>
+      <div id="lista-usuarios" class="lista-usuarios" role="group" aria-label="Usuarios disponibles"></div>
+      <button id="btn-nuevo-usuario" class="btn-primario btn-bloque">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+        Añadir usuario
+      </button>
+    </section>
+
+    <section id="vista-nuevo-usuario" class="vista" role="region" aria-label="Nuevo usuario">
+      <h2 class="vista-titulo">Nuevo usuario</h2>
+      <form id="form-nuevo-usuario">
+        <div class="campo">
+          <label for="input-nombre-usuario">Nombre del usuario</label>
+          <input type="text" id="input-nombre-usuario" class="input-grande" placeholder="Ej: Juan" required autocomplete="off">
+        </div>
+        <button type="submit" class="btn-primario btn-bloque">Guardar</button>
+      </form>
+    </section>
+
+    <section id="vista-principal" class="vista" role="region" aria-label="Panel principal">
+      <div class="bienvenida">
+        <div class="bienvenida-texto">
+          <p class="bienvenida-etiqueta">Bienvenido</p>
+          <h2 id="nombre-usuario-actual"></h2>
+        </div>
+        <button id="btn-cambiar-usuario" class="btn-enlace btn-medio">Cambiar usuario</button>
+      </div>
+      <div class="acciones-rapidas" role="group" aria-label="Acciones rápidas">
+        <button id="btn-ir-glucosa" class="btn-accion btn-accion-glucosa">
+          <span class="btn-accion-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2s6.2 6.3 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.5 12 3.2 12 3.2Z"/><path d="M9.4 13.9a2.7 2.7 0 0 0 2.6 2.8"/></svg>
+          </span>
+          <span class="btn-accion-texto">Nueva glucosa</span>
+        </button>
+        <button id="btn-ir-presion" class="btn-accion btn-accion-presion">
+          <span class="btn-accion-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.4 6.6a4.6 4.6 0 0 0-6.5 0L12 8.5l-1.9-1.9a4.6 4.6 0 0 0-6.5 6.5l1.9 1.9L12 21.5l6.5-6.5 1.9-1.9a4.6 4.6 0 0 0 0-6.5Z"/><path d="M3.5 12h3.2l1.4-2.6 2.4 5 1.5-3h3.5"/></svg>
+          </span>
+          <span class="btn-accion-texto">Nueva presión</span>
+        </button>
+      </div>
+      <div class="resumen-seccion">
+        <h3>Resumen del día</h3>
+        <div class="resumen-card resumen-card-glucosa">
+          <div class="resumen-cabecera">
+            <span class="resumen-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2s6.2 6.3 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.5 12 3.2 12 3.2Z"/></svg>
+            </span>
+            <h4>Glucosa</h4>
+          </div>
+          <div id="resumen-glucosa" class="resumen-lista"><p class="resumen-vacio">Sin mediciones de glucosa hoy</p></div>
+        </div>
+        <div class="resumen-card resumen-card-presion">
+          <div class="resumen-cabecera">
+            <span class="resumen-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.4 6.6a4.6 4.6 0 0 0-6.5 0L12 8.5l-1.9-1.9a4.6 4.6 0 0 0-6.5 6.5l1.9 1.9L12 21.5l6.5-6.5 1.9-1.9a4.6 4.6 0 0 0 0-6.5Z"/></svg>
+            </span>
+            <h4>Presión arterial</h4>
+          </div>
+          <div id="resumen-presion" class="resumen-lista"><p class="resumen-vacio">Sin mediciones de presión hoy</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vista-registrar-glucosa" class="vista" role="region" aria-label="Registrar glucosa">
+      <h2 class="vista-titulo">Nueva glucosa</h2>
+      <form id="form-glucosa">
+        <div class="campo">
+          <label for="input-glucosa-valor">Glucosa (mg/dL)</label>
+          <input type="number" id="input-glucosa-valor" class="input-grande input-numero" min="20" max="600" placeholder="0" inputmode="numeric" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label>Contexto</label>
+          <div id="opciones-contexto" class="grupo-botones" role="radiogroup" aria-label="Contexto">
+            <button type="button" class="btn-opcion activo" data-valor="desayuno">Antes del desayuno</button>
+            <button type="button" class="btn-opcion" data-valor="almuerzo">Antes del almuerzo</button>
+            <button type="button" class="btn-opcion" data-valor="cena">Antes de la cena</button>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="input-glucosa-notas">Notas</label>
+          <textarea id="input-glucosa-notas" class="input-grande" rows="2" placeholder="Opcional"></textarea>
+        </div>
+        <div class="campo">
+          <label for="input-glucosa-fecha">Fecha y hora</label>
+          <input type="datetime-local" id="input-glucosa-fecha" class="input-grande" required>
+        </div>
+        <button type="submit" class="btn-primario btn-bloque">Guardar medición</button>
+      </form>
+    </section>
+
+    <section id="vista-registrar-presion" class="vista" role="region" aria-label="Registrar presión arterial">
+      <h2 class="vista-titulo">Nueva presión</h2>
+      <form id="form-presion">
+        <div class="campo">
+          <label for="input-presion-sistolica">Sistólica (mmHg)</label>
+          <input type="number" id="input-presion-sistolica" class="input-grande input-numero" min="60" max="250" placeholder="120" inputmode="numeric" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="input-presion-diastolica">Diastólica (mmHg)</label>
+          <input type="number" id="input-presion-diastolica" class="input-grande input-numero" min="30" max="180" placeholder="80" inputmode="numeric" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="input-presion-pulso">Pulso (lpm)</label>
+          <input type="number" id="input-presion-pulso" class="input-grande input-numero" min="30" max="220" placeholder="72" inputmode="numeric" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="input-presion-notas">Notas</label>
+          <textarea id="input-presion-notas" class="input-grande" rows="2" placeholder="Opcional"></textarea>
+        </div>
+        <div class="campo">
+          <label for="input-presion-fecha">Fecha y hora</label>
+          <input type="datetime-local" id="input-presion-fecha" class="input-grande" required>
+        </div>
+        <button type="submit" class="btn-primario btn-bloque">Guardar medición</button>
+      </form>
+    </section>
+
+    <section id="vista-historial-glucosa" class="vista" role="region" aria-label="Historial de glucosa">
+      <h2 class="vista-titulo">Historial de glucosa</h2>
+      <div class="filtros-periodo" role="search" aria-label="Filtrar por periodo">
+        <div class="filtro-grupo">
+          <div class="campo-compacto">
+            <label for="filtro-glucosa-desde">Desde</label>
+            <input type="date" id="filtro-glucosa-desde" class="input-medio">
+          </div>
+          <div class="campo-compacto">
+            <label for="filtro-glucosa-hasta">Hasta</label>
+            <input type="date" id="filtro-glucosa-hasta" class="input-medio">
+          </div>
+        </div>
+        <button id="btn-filtrar-glucosa" class="btn-secundario btn-medio">Filtrar</button>
+      </div>
+      <div class="barra-acciones">
+        <button id="btn-pdf-glucosa" class="btn-accion-sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M14 3.5v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          PDF
+        </button>
+        <button id="btn-grafico-glucosa" class="btn-accion-sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-8"/><path d="M10 20V6"/><path d="M16 20v-5"/><path d="M2.5 20h19"/></svg>
+          Gráfico
+        </button>
+      </div>
+      <div id="lista-glucosa" class="lista-tarjetas"></div>
+      <p id="sin-glucosa" class="sin-datos">No hay mediciones</p>
+    </section>
+
+    <section id="vista-historial-presion" class="vista" role="region" aria-label="Historial de presión arterial">
+      <h2 class="vista-titulo">Historial de presión</h2>
+      <div class="filtros-periodo" role="search" aria-label="Filtrar por periodo">
+        <div class="filtro-grupo">
+          <div class="campo-compacto">
+            <label for="filtro-presion-desde">Desde</label>
+            <input type="date" id="filtro-presion-desde" class="input-medio">
+          </div>
+          <div class="campo-compacto">
+            <label for="filtro-presion-hasta">Hasta</label>
+            <input type="date" id="filtro-presion-hasta" class="input-medio">
+          </div>
+        </div>
+        <button id="btn-filtrar-presion" class="btn-secundario btn-medio">Filtrar</button>
+      </div>
+      <div class="barra-acciones">
+        <button id="btn-pdf-presion" class="btn-accion-sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M14 3.5v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          PDF
+        </button>
+        <button id="btn-grafico-presion" class="btn-accion-sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-8"/><path d="M10 20V6"/><path d="M16 20v-5"/><path d="M2.5 20h19"/></svg>
+          Gráfico
+        </button>
+      </div>
+      <div id="lista-presion" class="lista-tarjetas"></div>
+      <p id="sin-presion" class="sin-datos">No hay mediciones</p>
+    </section>
+
+    <section id="vista-graficos" class="vista" role="region" aria-label="Gráficos mensuales">
+      <h2 class="vista-titulo">Gráficos mensuales</h2>
+      <div class="controles-grafico">
+        <div class="campo">
+          <label for="select-tipo-grafico">Tipo</label>
+          <select id="select-tipo-grafico" class="input-grande">
+            <option value="glucosa">Glucosa</option>
+            <option value="presion">Presión arterial</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="select-mes-grafico">Mes</label>
+          <input type="month" id="select-mes-grafico" class="input-grande">
+        </div>
+        <button id="btn-actualizar-grafico" class="btn-primario btn-bloque">Actualizar gráfico</button>
+      </div>
+      <div id="contenedor-grafico" class="contenedor-grafico">
+        <canvas id="canvas-grafico" aria-label="Gráfico de mediciones"></canvas>
+      </div>
+      <p id="sin-datos-grafico" class="sin-datos" hidden>No hay datos para este periodo</p>
+    </section>
+
+    <section id="vista-exportar" class="vista" role="region" aria-label="Exportar o importar datos">
+      <h2 class="vista-titulo">Exportar / Importar</h2>
+      <div class="seccion-exportar">
+        <h3>Exportar datos</h3>
+        <p>Descarga un archivo con todos tus datos.</p>
+        <button id="btn-exportar" class="btn-primario btn-bloque">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>
+          Exportar mis datos
+        </button>
+      </div>
+      <div class="seccion-importar">
+        <h3>Importar datos</h3>
+        <p>Restaura datos desde un archivo exportado antes.</p>
+        <input type="file" id="input-importar" accept=".json" class="input-archivo">
+        <button id="btn-importar" class="btn-primario btn-bloque">Importar datos</button>
+      </div>
+    </section>
+
+    <section id="vista-pdf" class="vista" role="region" aria-label="Generar PDF">
+      <h2 class="vista-titulo">Generar PDF</h2>
+      <form id="form-pdf">
+        <div class="campo">
+          <label>Tipo de medición</label>
+          <div id="opciones-tipo-pdf" class="grupo-botones" role="radiogroup" aria-label="Tipo">
+            <button type="button" class="btn-opcion" data-valor="glucosa">Glucosa</button>
+            <button type="button" class="btn-opcion" data-valor="presion">Presión</button>
+            <button type="button" class="btn-opcion activo" data-valor="ambos">Ambos</button>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="pdf-desde">Desde</label>
+          <input type="date" id="pdf-desde" class="input-grande" required>
+        </div>
+        <div class="campo">
+          <label for="pdf-hasta">Hasta</label>
+          <input type="date" id="pdf-hasta" class="input-grande" required>
+        </div>
+        <button type="submit" class="btn-primario btn-bloque">Generar PDF</button>
+      </form>
+    </section>
+
+    <section id="vista-ajustes" class="vista" role="region" aria-label="Ajustes">
+      <h2 class="vista-titulo">Ajustes</h2>
+      <div class="seccion-ajuste">
+        <h3>Usuario actual</h3>
+        <p id="ajuste-nombre-usuario" class="ajuste-valor"></p>
+        <div class="ajuste-acciones">
+          <button id="btn-cambiar-nombre" class="btn-secundario btn-medio">Cambiar nombre</button>
+          <button id="btn-eliminar-usuario" class="btn-peligro btn-medio">Eliminar usuario</button>
+        </div>
+      </div>
+      <div class="seccion-ajuste">
+        <h3>Acerca de</h3>
+        <p class="ajuste-marca">Mi Salud <span>v1.0</span></p>
+        <p>Datos almacenados en el dispositivo.</p>
+        <button id="btn-eliminar-todos" class="btn-peligro btn-medio">Eliminar todos los datos</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav id="navegacion" class="nav-inferior" role="navigation" aria-label="Navegación principal">
+    <button class="nav-item activo" data-vista="vista-principal" aria-label="Inicio">
+      <span class="nav-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+      </span>
+      <span class="nav-texto">Inicio</span>
+    </button>
+    <button class="nav-item" data-vista="vista-historial-glucosa" aria-label="Glucosa">
+      <span class="nav-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2s6.2 6.3 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.5 12 3.2 12 3.2Z"/></svg>
+      </span>
+      <span class="nav-texto">Glucosa</span>
+    </button>
+    <button class="nav-item" data-vista="vista-historial-presion" aria-label="Presión">
+      <span class="nav-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.4 6.6a4.6 4.6 0 0 0-6.5 0L12 8.5l-1.9-1.9a4.6 4.6 0 0 0-6.5 6.5l1.9 1.9L12 21.5l6.5-6.5 1.9-1.9a4.6 4.6 0 0 0 0-6.5Z"/></svg>
+      </span>
+      <span class="nav-texto">Presión</span>
+    </button>
+    <button class="nav-item" data-vista="vista-graficos" aria-label="Gráficos">
+      <span class="nav-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20v-8"/><path d="M10 20V6"/><path d="M16 20v-5"/><path d="M2.5 20h19"/></svg>
+      </span>
+      <span class="nav-texto">Gráficos</span>
+    </button>
+    <button class="nav-item" data-vista="vista-exportar" aria-label="Exportar">
+      <span class="nav-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>
+      </span>
+      <span class="nav-texto">Exportar</span>
+    </button>
+    <button class="nav-item" data-vista="vista-ajustes" aria-label="Ajustes">
+      <span class="nav-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </span>
+      <span class="nav-texto">Ajustes</span>
+    </button>
+  </nav>
+
+  <dialog id="modal" class="modal" aria-label="Mensaje">
+    <div class="modal-contenido">
+      <h2 id="modal-titulo"></h2>
+      <p id="modal-mensaje"></p>
+      <button id="modal-cerrar" class="btn-primario">Aceptar</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirmacion" class="modal" aria-label="Confirmación">
+    <div class="modal-contenido">
+      <h2 id="confirmacion-titulo"></h2>
+      <p id="confirmacion-mensaje"></p>
+      <div class="modal-botones">
+        <button id="confirmacion-si" class="btn-peligro btn-medio">Sí</button>
+        <button id="confirmacion-no" class="btn-secundario btn-medio">No</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/jspdf.plugin.autotable.min.js"></script>
+  <script src="js/base-datos.js"></script>
+  <script src="js/usuario.js"></script>
+  <script src="js/glucosa.js"></script>
+  <script src="js/presion.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/graficos.js"></script>
+  <script src="js/exportar.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
